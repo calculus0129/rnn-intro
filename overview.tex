@@ -1,0 +1,124 @@
+\documentclass[a4paper, 12pt]{article}
+
+% \usepackage{fullpage}
+\usepackage[top = 2.5cm, bottom = 2.5cm, left = 2.5cm, right = 2.5cm]{geometry} 
+\usepackage[utf8]{inputenc}
+\usepackage{kotex} % Enable Korean Texts in Documents
+\usepackage{adjustbox}
+\usepackage{hyperref}
+% \usepackage{graphicx}
+% \usepackage{amssymb}
+% \usepackage{fancyvrb}
+
+\usepackage[T1]{fontenc}
+\usepackage{multirow} 
+\usepackage{booktabs} 
+\usepackage{graphicx} 
+\usepackage{xcolor}
+\usepackage{lipsum}
+\usepackage{setspace}
+\setlength{\parindent}{5pt}
+\usepackage{float}
+\usepackage[square,numbers]{natbib}
+\usepackage{fancyhdr}
+
+%Added to put the pseudocodes%
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{amsmath, amsfonts} % amsfonts enables \mathbb syntaxes.
+
+%Added to delete the EndFor, EndWhile, and EndIf
+%https://tex.stackexchange.com/questions/51295/algpseudocode-without-end-block-text
+\algtext*{EndFor}
+\algtext*{EndIf}% Remove "end if" text
+\algtext*{EndWhile}% Remove "end while" text
+
+% For equation, you can refer to https://editor.codecogs.com/
+% For table generation, you can refer to https://www.tablesgenerator.com/
+
+%Added to put definitions, theorems, etc.
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{property}{Property}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+\newtheorem{corollary}{Corollary}
+
+%Added to put subfigures
+\usepackage{subcaption}
+
+\title{Recurrent Neural Networks (RNNs): A gentle Introduction and Overview}
+\author{Jaehyun Bhang}
+\date{March 2026}
+
+\begin{document}
+
+\maketitle
+\vspace{0.4cm}
+
+\section{Equations}
+
+\subsection{Hypothesis}
+
+Scalars \cite{DBLP:journals/corr/abs-1912-05911}
+
+\begin{itemize}
+    \item n: \# samples ('batch size')
+    \item n: d: size of input
+    \item n: h: \# hidden units
+    \item n: o: \# output
+\end{itemize}
+
+Constant Matrices
+
+\begin{itemize}
+    \item $W_{xh}$: $d \times h$ weight
+    \item $W_{hh}$: $h \times h$ weight
+    \item $b_h$: $1 \times h$ bias
+    \item $W_{ho}$: $h \times o$ weight
+    \item $b_o$: $1 \times o$ bias
+\end{itemize}
+
+Main Parameters
+
+\begin{table}[ht]
+    \centering
+    \begin{tabular}{|ccc|}
+        \hline
+        variable    &   shape   &   meaning \\
+        \hline
+        $X_t$ & $n \times d$ & Input at time $t$ \\
+        $H_t$ & $d \times h$ & Hidden State at time $t$ \\
+        $O_t$ & $n \times o$ & Output at time $t$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+% For equation, you can refer to https://editor.codecogs.com/
+% For table generation, you can refer to https://www.tablesgenerator.com/
+
+% \begin{table}[ht]
+%     \centering
+%     \begin{tabular}{|c|c|cccc|cccc|}
+%          \hline
+%          Collection \# & \# Dataset & \multicolumn{4}{|c|}{Accuracy} & \multicolumn{4}{|c|}{Precision} \\
+%          \cline{3-10}
+%           & & c1 & c2 & c3 & c4 & c1 & c2 & c3 & c4 \\
+%          \hline
+%          1 & 2 & 0.791 & 0.499 & 0.634 & 0.634 & 0.509 & 0.124 & 0.126 & 0.126 \\
+%           & & $\pm$0.198 & $\pm$0.311 & $\pm$0.026 & $\pm$0.026 & $\pm$0.448 & $\pm$0.048 & $\pm$0.037 & $\pm$0.037 \\
+%          \hline
+%          2 & 30 & 0.726 & 0.703 & 0.731 & 0.818 & 0.797 & 0.673 & 0.682 & 0.800 \\
+%           & & $\pm$0.247 & $\pm$0.329 & $\pm$0.305 & $\pm$0.279 & $\pm$0.270 & $\pm$0.326 & $\pm$0.312 & $\pm$0.293 \\
+%          \hline
+%     \end{tabular}
+%     \caption{Candidate Evaluation (avg.$\pm$stdev.)}
+%     \label{tab:cand-eval}
+% \end{table}
+
+
+\bibliographystyle{abbrvnat}
+\bibliography{references}
+
+\end{document}
